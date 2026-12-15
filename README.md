@@ -2,7 +2,7 @@
 
 A role-based customer-support platform built with the MERN stack. SupportFlow helps a small support team manage a request from the first customer report through agent assignment, live conversation, resolution, and customer feedback.
 
-**[Open the live application](https://frontend-vp12-epi34vi1u-shivamkumar31s-projects.vercel.app/login)** · **[GitHub repository](https://github.com/Shivamkumar31/customer-support)** · **[Backend service](https://customer-support-34sf.onrender.com/)**
+**[Open the live application](https://frontend-vp12.vercel.app/login)** · **[GitHub repository](https://github.com/Shivamkumar31/customer-support)** · **[Backend service](https://customer-support-34sf.onrender.com/)**
 
 > **Demo note:** The live app may take a short time to respond if the backend is waking up. Demo accounts are shared privately for evaluation. Never publish passwords, JWT secrets, MongoDB credentials, or other private configuration in this repository.
 
@@ -28,7 +28,7 @@ A new ticket starts with **New** status. When an admin assigns it, the status be
 
 ## Live demo
 
-Open the [SupportFlow login page](https://frontend-vp12-epi34vi1u-shivamkumar31s-projects.vercel.app/login).
+Open the [SupportFlow login page](https://frontend-vp12.vercel.app/login).
 
 For a complete walkthrough, use three separate browser profiles or private sessions so that the customer, agent, and admin sessions do not overwrite one another. Ask the project owner for the current demo passwords.
 
