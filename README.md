@@ -42,7 +42,7 @@ Upload the walkthrough to Google Drive, change its sharing permission to **Anyon
 |---|---|
 | Role | Admin |
 | Email | `admin@supportflow.local` |
-| Password | Shared privately for evaluation |
+| Password | 9029acf325032c6b5cef81bc |
 
 Do not publish the admin password in this repository. Share it directly with the reviewer through a private channel.
 
@@ -71,19 +71,22 @@ The booking/payment scenario is simulated; SupportFlow does not process real pay
 
 The admin can review incoming tickets, search by subject, filter requests, and monitor ticket statistics.
 
-![SupportFlow admin inbox](docs/admin-inbox.webp)
+<img width="1682" height="871" alt="image" src="https://github.com/user-attachments/assets/22440cda-68c3-4561-a9e8-9bf78dd5ce07" />
+
 
 #### 2. Agent conversation — real-time support
 
 The assigned agent can review ticket details, reply to the customer, change status, and view the activity history.
 
-![SupportFlow agent conversation](docs/agent-chat.webp)
+<img width="1425" height="857" alt="image" src="https://github.com/user-attachments/assets/b5ec1f3e-dfce-4fe9-828c-46100e342b47" />
+
 
 #### 3. Customer view — closed ticket and feedback
 
 After resolution, the customer can review the conversation, submit a rating and comment, and close the ticket.
 
-![SupportFlow customer closed ticket](docs/customer-closed-ticket.webp)
+<img width="1436" height="876" alt="image" src="https://github.com/user-attachments/assets/775d29fa-5c06-4bfe-bb7f-722b8bbc2f26" />
+
 
 ### Architecture and design diagrams
 
