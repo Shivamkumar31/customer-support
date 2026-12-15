@@ -53,19 +53,23 @@ The diagrams below document the data model, request lifecycle, role workflow, an
 
 ### 1. Database / ER diagram
 
-![SupportFlow database ER diagram](docs/er-diagram.webp)
+<img width="1626" height="2632" alt="mermaid-diagram (3)" src="https://github.com/user-attachments/assets/d0470153-fd53-4375-b673-c12629f5654b" />
+
 
 ### 2. Ticket creation API sequence
+<img width="1074" height="2696" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/741018eb-649d-4b2e-b5ef-c2147f7d8b80" />
 
-![SupportFlow ticket creation sequence diagram](docs/sequence-diagram.webp)
+
 
 ### 3. End-to-end role workflow
 
-![SupportFlow role workflow diagram](docs/workflow-diagram.webp)
+<img width="1268" height="4570" alt="mermaid-diagram (1)" src="https://github.com/user-attachments/assets/1bb2e2b8-2e0a-46cb-b9ac-77c7df7f444f" />
+
 
 ### 4. Application architecture
 
-![SupportFlow application architecture diagram](docs/architecture-diagram.webp)
+<img width="1074" height="2696" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/431f4bc2-87a4-4f69-b4e3-4d238ad3b3f0" />
+
 
 ---
 
