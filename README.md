@@ -1,123 +1,266 @@
-# SupportFlow
+# SupportFlow — MERN Help Desk
 
-A MERN help desk for a small support team. When a booking fails, the customer can follow one request from the first report to the final rating. The admin sees who owns each request, and the assigned agent can reply without asking the customer to repeat the problem.
+A role-based customer-support platform built with the MERN stack. SupportFlow helps a small support team manage a request from the first customer report through agent assignment, live conversation, resolution, and customer feedback.
 
-![Agent replying to a customer about a failed booking](docs/chat.png)
+**[Open the live application](https://frontend-vp12-epi34vi1u-shivamkumar31s-projects.vercel.app/login)** · **[GitHub repository](https://github.com/Shivamkumar31/customer-support)** · **[Backend service](https://customer-support-34sf.onrender.com/)**
 
-## What each person can do
+> **Demo note:** The live app may take a short time to respond if the backend is waking up. Demo accounts are shared privately for evaluation. Never publish passwords, JWT secrets, MongoDB credentials, or other private configuration in this repository.
 
-| Role | Workflow |
-| --- | --- |
-| Customer | Register, describe a problem, set category and priority, track updates, chat after assignment, rate and close a resolved ticket. |
-| Admin | Create agent accounts, search and filter all requests, assign or transfer active tickets and review conversations. |
-| Agent | See assigned requests, exchange messages, use Pending while investigating and mark the issue Resolved. |
+---
 
-A new ticket starts as **New**. Assignment changes it to **Open**. An agent can switch between **Open** and **Pending** before choosing **Resolved**. The customer's rating closes the ticket. The dashboard counts resolved and closed requests together as solved.
+## Project overview
 
-<details>
-<summary>View admin inbox and customer feedback screenshots</summary>
+A customer can report a problem, follow its status, and communicate with the assigned support agent. Admins manage agents and ticket assignment, while agents investigate and resolve requests.
 
-![Admin inbox before assignment](docs/inbox.png)
+### User roles
 
-![Customer view after rating and closing the ticket](docs/closed.png)
+| Role | Main capabilities |
+|---|---|
+| **Customer** | Register, create tickets, choose category and priority, track progress, chat after assignment, rate the resolution, and close a resolved ticket. |
+| **Agent** | View assigned tickets, communicate with customers, update ticket status, and mark issues as pending or resolved. |
+| **Admin** | Create agent accounts, view and filter tickets, assign or transfer tickets, and review conversations. |
 
-</details>
+### Ticket lifecycle
+
+A new ticket starts with **New** status. When an admin assigns it, the status becomes **Open**. An agent can move it between **Open** and **Pending** while investigating, then mark it **Resolved**. The customer can submit feedback and close the ticket. Dashboard statistics count resolved and closed tickets together as solved.
+
+---
+
+## Live demo
+
+Open the [SupportFlow login page](https://frontend-vp12-epi34vi1u-shivamkumar31s-projects.vercel.app/login).
+
+For a complete walkthrough, use three separate browser profiles or private sessions so that the customer, agent, and admin sessions do not overwrite one another. Ask the project owner for the current demo passwords.
+
+### Two-minute reviewer walkthrough
+
+1. **Admin:** Sign in and open **Agents**. Create an agent if a demo agent is not already available, then open **Inbox**.
+2. **Customer:** In another browser session, register or sign in and create a ticket such as `Payment deducted but booking failed`. Choose **Payment** and **High** priority.
+3. **Admin:** Open the new ticket, select an agent, and assign it.
+4. **Agent:** In a third session, open the assigned ticket and send a reply.
+5. **Customer:** Check that the reply appears in the customer session. Send a response to verify the reverse direction.
+6. **Agent:** Change the ticket to **Pending**, then **Resolved**.
+7. **Customer:** Submit a rating and comment, then close the ticket.
+8. **Verify:** Review the ticket history and dashboard solved count.
+
+The booking/payment scenario is simulated; SupportFlow does not process real payments or bookings.
+
+---
+
+## Screenshots and diagrams
+
+The diagrams below document the data model, request lifecycle, role workflow, and application architecture.
+
+### 1. Database / ER diagram
+
+![SupportFlow database ER diagram](docs/er-diagram.webp)
+
+### 2. Ticket creation API sequence
+
+![SupportFlow ticket creation sequence diagram](docs/sequence-diagram.webp)
+
+### 3. End-to-end role workflow
+
+![SupportFlow role workflow diagram](docs/workflow-diagram.webp)
+
+### 4. Application architecture
+
+![SupportFlow application architecture diagram](docs/architecture-diagram.webp)
+
+---
+
+## Tech stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React, Vite, Tailwind CSS, React Router |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| Authentication | JWT, bcrypt |
+| Real-time communication | Socket.IO |
+| Testing | Node.js test runner, API integration tests |
+| Deployment | Vercel (frontend), Render (backend) |
+
+---
+
+## How the application works
+
+### Create a ticket
+
+1. The customer submits the ticket form in the React frontend.
+2. The frontend sends `POST /api/v1/tickets` with the user's JWT.
+3. Express authentication middleware verifies the token and identifies the logged-in user.
+4. Authorization checks that the user has permission to create a customer ticket.
+5. The controller passes the validated input and authenticated user to the ticket service.
+6. The service creates the ticket document through Mongoose and MongoDB.
+7. The API returns **201 Created** with the ticket data.
+8. The frontend navigates to the ticket details page using the returned ticket ID.
+
+The customer ID is taken from the verified session, not trusted from a client-supplied ID.
+
+### Messages and real-time updates
+
+Messages are stored separately from ticket documents so the inbox can load ticket summaries without loading every conversation. HTTP requests persist messages first. Socket.IO then signals relevant connected sessions to refresh their data. The database remains the source of truth; clients can fetch the latest state again after reconnecting.
+
+### Ticket access
+
+Ticket details and conversations are restricted to authorized users, such as the ticket's customer, its assigned agent, and an administrator. Role checks and ticket-level access checks are performed on the backend.
+
+---
+
+## Project structure
+
+```text
+customer-support/
+├── frontend/
+│   ├── src/
+│   │   ├── components/       # Reusable UI components
+│   │   ├── context/          # Session and shared application state
+│   │   ├── hooks/            # Reusable React hooks
+│   │   ├── pages/            # Role dashboards and ticket screens
+│   │   └── services/         # HTTP requests and error handling
+│   └── vite.config.js
+├── server/
+│   ├── src/
+│   │   ├── controllers/      # Request handlers
+│   │   ├── middleware/       # Authentication and authorization
+│   │   ├── models/           # Mongoose schemas
+│   │   ├── routes/           # API routes
+│   │   ├── services/         # Business logic
+│   │   └── sockets/          # Socket.IO events
+│   └── tests/                # API and persistence tests
+├── docs/
+│   ├── er-diagram.webp
+│   ├── sequence-diagram.webp
+│   ├── workflow-diagram.webp
+│   └── architecture-diagram.webp
+└── README.md
+```
+
+---
 
 ## Run locally
 
-Use Node.js 22.12+ and npm. Start MongoDB locally on port 27017, or provide an Atlas connection string. The two folders have independent package files and lockfiles. Start both terminals in the repository root.
+### Prerequisites
 
-**Terminal 1 · Express API**
+- Node.js **22.12 or later**
+- npm
+- MongoDB running locally on port `27017`, or a MongoDB Atlas connection string
+- Git
 
-```sh
+The frontend and server have separate package files and lockfiles. Run each in a separate terminal from the repository root.
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Shivamkumar31/customer-support.git
+cd customer-support
+```
+
+### 2. Start the backend
+
+```bash
 cd server
 npm ci
 npm run dev
 ```
 
-**Terminal 2 · React app**
+The API uses port `5000` by default.
 
-```sh
+### 3. Start the frontend
+
+Open a second terminal at the repository root:
+
+```bash
 cd frontend
 npm ci
 npm run dev
 ```
 
-Open [localhost:8000](http://localhost:8000). On first startup with a new database the server creates an admin and prints its email and random password once. Save these privately. Restarting the server does not reset an existing admin. Public registration creates customers only.
+Open the local frontend URL printed by Vite. The default configured frontend origin is `http://localhost:8000`; if your Vite configuration prints a different port, use that URL and keep the backend CORS setting in sync.
 
-### Configuration
+### 4. First admin account
 
-Local defaults work without environment files. To change them, copy the relevant .env.example to .env inside that folder before startup. Never commit credentials.
+On a brand-new database, the server creates an initial admin account and prints its email and randomly generated password in the server terminal. Save the credentials privately. Restarting the server does not reset an existing admin account. Public registration creates customer accounts only.
 
-| Location | Setting | Default |
-| --- | --- | --- |
-| server | MONGO_URI | mongodb://127.0.0.1:27017/supportflow |
-| server | PORT | 5000 |
-| server | CLIENT_URL | http://localhost:8000 |
-| server | JWT_SECRET | Random at startup. Set a private random value for sessions to survive restarts. |
-| frontend | VITE_SERVER_URL | http://localhost:5000 |
+---
 
-For Atlas, use a database user, allow the machine's IP and include the database name in MONGO_URI. For a browser CORS error, match CLIENT_URL to the exact Vite origin including its port and restart the API. For a port change, also edit frontend/vite.config.js. Never put a JWT secret or database URI in frontend variables.
+## Environment configuration
 
-## Two-minute demonstration
+Local defaults are provided. To override them, copy the relevant `.env.example` file to `.env` inside that application folder.
 
-1. Sign in as admin. Choose **Agents**, create an agent and return to **Inbox**.
-2. Open a separate browser session. Register a customer and report “Payment deducted but booking failed” under Payment. Choose High priority.
-3. In the admin inbox, open the new ticket, select the agent and click **Assign ticket**.
-4. Sign in as the agent in a third session. Reply to the ticket and watch the customer window update without a reload.
-5. Mark it Pending, then Resolved. In the customer window choose a rating, add a comment and close the ticket. Check the activity history and solved count.
+| Location | Variable | Default / purpose |
+|---|---|---|
+| `server` | `MONGO_URI` | `mongodb://127.0.0.1:27017/supportflow` |
+| `server` | `PORT` | `5000` |
+| `server` | `CLIENT_URL` | `http://localhost:8000` |
+| `server` | `JWT_SECRET` | Random value at startup; set a private value to keep sessions valid across restarts. |
+| `frontend` | `VITE_SERVER_URL` | `http://localhost:5000` |
 
-Use separate browser profiles or fresh tabs opened by typing the URL. Duplicating a tab may copy the session. The booking and payment examples are simulated.
+For MongoDB Atlas, create a database user, allow your machine's IP address, and include the database name in the connection string.
 
-## Architecture and implementation
+If the browser reports a CORS error, make `CLIENT_URL` match the exact frontend origin, including its port, and restart the API. If you change the frontend port, also update `frontend/vite.config.js`.
 
-React, Vite, Tailwind CSS and React Router power the UI. Node.js and Express handle REST requests. Mongoose stores the data in MongoDB. Socket.IO sends live update and typing events. Passwords use bcrypt and the API checks JWTs.
+**Security:** Never put `JWT_SECRET` or `MONGO_URI` in frontend environment variables. Do not commit `.env` files or real demo passwords.
 
-| Source | Responsibility |
-| --- | --- |
-| frontend/src/pages and components | Role dashboards, ticket forms, chat and feedback |
-| frontend/src/context and hooks | Session, socket connection and data refresh |
-| frontend/src/services | HTTP requests and error handling |
-| server/src/routes and middleware | Endpoint routing, login checks and role permissions |
-| server/src/controllers and services | Request handling, ticket access and status transitions |
-| server/src/models | User, Ticket, Message, Notification and Feedback schemas |
-| server/src/sockets | Authenticated connections and typing events |
-| server/tests | API and persistence tests using Node's test runner |
+---
 
-**Example request.** POST /api/v1/tickets takes the customer ID from the verified login. The controller calls the ticket service, which validates the fields and creates a MongoDB document. The server tells the admin inbox to refresh. For details and chat, the same access filter checks the ticket owner or assigned agent.
+## Tests and build checks
 
-**Why separate messages?** The inbox can load ticket summaries without loading every conversation. HTTP saves replies first. Socket.IO signals the relevant sessions to fetch current data again, including after reconnecting. This keeps the database authoritative at the cost of extra reads.
+Run backend tests from the `server` directory:
 
-## Verification
+```bash
+npm test
+```
 
-With a local MongoDB instance running, run **npm test** inside server. Tests create a randomly named supportflow_test_ database on local port 27017 and remove that database afterwards. Even if the app uses Atlas, these tests require local MongoDB. Run **npm run build** inside frontend to check the production build.
+The integration tests use a MongoDB database with a randomly generated `supportflow_test_` name on local port `27017`, then remove that test database. A local MongoDB instance is required even if the application itself uses Atlas.
 
-| Check | Observed outcome |
-| --- | --- |
+Build the frontend from the `frontend` directory:
+
+```bash
+npm run build
+```
+
+### Verification recorded for this project
+
+| Check | Recorded outcome |
+|---|---|
 | React production build | Passed |
-| API integration workflow | Passed all five subtests covering account permissions, ticket visibility, assignment, messaging, notifications, status changes and feedback |
-| Database checks | Verified initial and final ticket states, stored message count and one feedback record |
-| Three-session Chromium demo | Verified registration, assignment, live replies in both directions, resolution and rating without manual reloads |
+| Backend API integration workflow | Five subtests passed, covering account permissions, ticket visibility, assignment, messaging, notifications, status changes, and feedback |
+| Database checks | Initial/final ticket states, stored message count, and one feedback record verified |
+| Three-session browser walkthrough | Registration, assignment, two-way live replies, resolution, and rating verified without manual reloads |
 
-The browser demo was run separately. The included npm test command covers the backend. The screenshots use sample data.
+The browser walkthrough was run separately from the backend `npm test` command. Screenshots use sample data.
 
-## Known limitations
+---
 
-- One company, manual assignment and local accounts. No email recovery, file uploads, SLA timers or billing integration.
-- The inbox and chat load full lists. Pagination would be the next improvement for larger teams.
-- Updates shows the latest 30 notifications. Multiple writes such as feedback and closure are separate operations.
-- Intended for local demonstration. Before public hosting, replace console-based admin provisioning, review session storage and add rate limits.
+## Current limitations and next improvements
 
-## AI development experience
+- Designed for a single support team with manual ticket assignment.
+- No email-based password recovery, file uploads, SLA timers, or billing integration.
+- Inbox and chat currently load full lists; pagination would help as ticket volume grows.
+- The Updates view displays the latest 30 notifications.
+- Multi-step operations such as feedback submission and ticket closure are separate writes.
+- Before wider public use, improve admin provisioning, review session storage, and add API rate limiting.
 
-ChatGPT/Codex assisted with the initial MERN implementation, tracing the frontend origin mismatch, writing integration tests and checking the three-role browser workflow.
+---
 
-### Code0
+## AI-assisted development disclosure
 
-Code0 usage has not yet been documented. The following are suggested verification tasks, not claims of completed Code0 work. Replace this section with actual development notes before submission.
+ChatGPT/Codex assisted with the initial MERN implementation, investigating a frontend-origin configuration issue, writing integration tests, and reviewing the three-role browser workflow. Suggestions were checked against the application and test results.
 
-| Task to perform with Code0 | Evidence to record |
-| --- | --- |
-| Trace the registration request from Vite to Express and check the allowed origin. | What Code0 suggested and the browser result after restarting. |
-| Review the ticket access filter and add a test for a reassigned agent losing access. | The changed test and its pass/fail result. |
-| Inspect chat refresh behavior and check a reconnect with two sessions. | What happened to missed messages and which suggestion you accepted or rejected. |
+---
+
+## Author
+
+**Shivam Kumar**  
+B.Tech, Computer Science and Engineering — IIIT Kottayam
+
+- GitHub: [@Shivamkumar31](https://github.com/Shivamkumar31)
+- Project: [SupportFlow](https://github.com/Shivamkumar31/customer-support)
+
+---
+
+<p align="center">
+  Built to make customer support requests easier to track, assign, and resolve.
+</p>
