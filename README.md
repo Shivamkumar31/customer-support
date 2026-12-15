@@ -2,7 +2,7 @@
 
 A role-based customer-support platform built with the MERN stack. SupportFlow helps a small support team manage a request from the first customer report through agent assignment, live conversation, resolution, and customer feedback.
 
-**[Open the live application](https://frontend-vp12.vercel.app/login)** · **[GitHub repository](https://github.com/Shivamkumar31/customer-support)** · **[Backend service](https://customer-support-34sf.onrender.com/)**
+**[Open the live application](https://frontend-vp12-epi34vi1u-shivamkumar31s-projects.vercel.app/login)** · **[GitHub repository](https://github.com/Shivamkumar31/customer-support)** · **[Backend service](https://customer-support-34sf.onrender.com/)**
 
 > **Demo note:** The live app may take a short time to respond if the backend is waking up. Demo accounts are shared privately for evaluation. Never publish passwords, JWT secrets, MongoDB credentials, or other private configuration in this repository.
 
@@ -28,7 +28,23 @@ A new ticket starts with **New** status. When an admin assigns it, the status be
 
 ## Live demo
 
-Open the [SupportFlow login page](https://frontend-vp12.vercel.app/login).
+Open the [SupportFlow login page](https://frontend-vp12-epi34vi1u-shivamkumar31s-projects.vercel.app/login).
+
+### Video walkthrough
+
+**Google Drive demo:** [Add your video link here](GOOGLE_DRIVE_VIDEO_LINK)
+
+Upload the walkthrough to Google Drive, change its sharing permission to **Anyone with the link — Viewer**, and replace `GOOGLE_DRIVE_VIDEO_LINK` with the share URL. The video should demonstrate the Admin, Customer, and Agent workflows in separate browser sessions.
+
+### Demo admin account
+
+| Field | Value |
+|---|---|
+| Role | Admin |
+| Email | `admin@supportflow.local` |
+| Password | Shared privately for evaluation |
+
+Do not publish the admin password in this repository. Share it directly with the reviewer through a private channel.
 
 For a complete walkthrough, use three separate browser profiles or private sessions so that the customer, agent, and admin sessions do not overwrite one another. Ask the project owner for the current demo passwords.
 
@@ -48,6 +64,28 @@ The booking/payment scenario is simulated; SupportFlow does not process real pay
 ---
 
 ## Screenshots and diagrams
+
+### Application screenshots
+
+#### 1. Admin inbox — ticket management
+
+The admin can review incoming tickets, search by subject, filter requests, and monitor ticket statistics.
+
+![SupportFlow admin inbox](docs/admin-inbox.webp)
+
+#### 2. Agent conversation — real-time support
+
+The assigned agent can review ticket details, reply to the customer, change status, and view the activity history.
+
+![SupportFlow agent conversation](docs/agent-chat.webp)
+
+#### 3. Customer view — closed ticket and feedback
+
+After resolution, the customer can review the conversation, submit a rating and comment, and close the ticket.
+
+![SupportFlow customer closed ticket](docs/customer-closed-ticket.webp)
+
+### Architecture and design diagrams
 
 The diagrams below document the data model, request lifecycle, role workflow, and application architecture.
 
@@ -134,6 +172,9 @@ customer-support/
 │   │   └── sockets/          # Socket.IO events
 │   └── tests/                # API and persistence tests
 ├── docs/
+│   ├── admin-inbox.webp
+│   ├── agent-chat.webp
+│   ├── customer-closed-ticket.webp
 │   ├── er-diagram.webp
 │   ├── sequence-diagram.webp
 │   ├── workflow-diagram.webp
@@ -251,7 +292,18 @@ The browser walkthrough was run separately from the backend `npm test` command. 
 
 ## AI-assisted development disclosure
 
-ChatGPT/Codex assisted with the initial MERN implementation, investigating a frontend-origin configuration issue, writing integration tests, and reviewing the three-role browser workflow. Suggestions were checked against the application and test results.
+AI tools, including ChatGPT and Codex, were used as development assistants during implementation and debugging. They supported:
+
+- Investigating frontend-to-backend integration and configuration issues.
+- Tracing REST API requests across routes, middleware, controllers, and services.
+- Suggesting and reviewing code fixes for identified issues.
+- Reviewing authentication, authorization, and ticket-access logic.
+- Identifying edge cases and supporting the creation of backend integration tests.
+- Reviewing the three-role browser workflow and improving project documentation.
+
+AI-generated suggestions were reviewed and checked against the code, tests, and application behavior before being accepted.
+
+**Product clarification:** AI is part of the development workflow; it is not currently an integrated SupportFlow feature. Ticket assignment is performed manually by the admin.
 
 ---
 
